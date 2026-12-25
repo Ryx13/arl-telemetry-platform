@@ -1,0 +1,16 @@
+{
+  "asset_id": "meerkat-gc",
+  "width": 512,
+  "height": 512,
+  "source": "The 1.28 GHz MeerKAT Galactic Center Mosaic, data release v1.0 (SARAO, 10 January 2022), MeerKAT_Galactic_Centre_1284MHz-StokesI.fits",
+  "credit": "Heywood et al. (2022), \"The 1.28 GHz MeerKAT Galactic Center Mosaic\", ApJ 925, doi:10.3847/1538-4357/ac449a; data doi:10.48479/fyst-hj47. The MeerKAT telescope is operated by the South African Radio Astronomy Observatory, which is a facility of the National Research Foundation, an agency of the Department of Science and Innovation.",
+  "licence": "CC BY-NC 4.0 (non-commercial use only)",
+  "modification": "Modified from the original: cropped to square, resized, converted to greyscale / split into channels, contrast-stretched, normalised, noise added.",
+  "bands": [
+    {
+      "name": "L",
+      "low_hz": 900000000.0,
+      "high_hz": 1700000000.0
+    }
+  ]
+}

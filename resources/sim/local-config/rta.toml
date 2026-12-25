@@ -1,0 +1,33 @@
+# Local RTA simulator configuration (paths point at the extracted exam bundle).
+seed = 1
+speedup_multiplier = 1.0
+control_enabled = true
+start_time = "now"
+scenario = ""
+
+[mqtt]
+address = "localhost"
+port = 1883
+
+[api]
+address = "localhost"
+port = 8080
+require_researcher = true
+researcher_cache_ttl_s = 5
+
+[health]
+port = 9100
+
+[rta]
+num_dishes = 100
+active_dishes = 80
+scan_frequency_hz = 1
+normal_frequency_hz = 0.00833
+max_subarrays = 4
+scan_grid_size = 128
+scan_overlap = 3
+redistribute_on_fault = false
+min_target_elevation_deg = 15
+geojson = "resources/sim/local-assets/arl.geojson"
+assets_dir = "resources/sim/local-assets/rta"
+max_speedup = 50

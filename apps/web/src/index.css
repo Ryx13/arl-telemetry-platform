@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Operator console palette. Black with a violet cast, and colour reserved for
+ * state: green healthy, amber advisory, red alert. Violet is the instrument
+ * light -- every chrome accent, every chart -- so an operator's eye reads the
+ * spectrum as "the console" and the traffic lights as "the array". No light
+ * mode: the dashboard runs in a darkened control room.
+ */
+@layer base {
+  :root {
+    --background: 270 14% 2%;
+    --foreground: 270 12% 95%;
+    --panel: 268 14% 5%;
+    --muted: 268 10% 11%;
+    --muted-foreground: 268 8% 60%;
+    --border: 268 10% 16%;
+    --input: 268 10% 18%;
+    --ring: 265 90% 66%;
+    --primary: 265 90% 66%;
+    --primary-foreground: 270 60% 6%;
+    --accent: 268 12% 10%;
+    --accent-foreground: 270 12% 95%;
+    --destructive: 0 78% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --grid: 268 40% 24%;
+    --radius: 0.25rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    @apply text-foreground antialiased;
+    font-feature-settings: 'tnum' on, 'lnum' on;
+  }
+
+  /* Labels read as instrument legend: small, spaced, monospaced. */
+  .label-tech {
+    @apply font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/80;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-muted;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(0 0% 26%);
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.28);
+  }
+}
+
+@layer components {
+  /* Blueprint grid: the console sits on graph paper, not on a gradient. */
+  .grid-backdrop {
+    background-image:
+      linear-gradient(to right, hsl(var(--grid) / 0.18) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--grid) / 0.18) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 0%, hsl(265 90% 66% / 0.07), transparent 65%);
+    background-size:
+      32px 32px,
+      32px 32px,
+      100% 100%;
+  }
+
+  /* Corner ticks: the visual language of a bench instrument. */
+  .corner-ticks {
+    position: relative;
+  }
+  .corner-ticks::before,
+  .corner-ticks::after {
+    content: '';
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-color: hsl(var(--primary) / 0.45);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .corner-ticks::before {
+    top: -1px;
+    left: -1px;
+    border-width: 1px 0 0 1px;
+  }
+  .corner-ticks::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 1px 1px 0;
+  }
+
+  .hairline {
+    box-shadow: inset 0 1px 0 0 hsl(0 0% 100% / 0.04);
+  }
+
+  .glow-primary {
+    text-shadow: 0 0 12px hsl(var(--primary) / 0.45);
+  }
+
+  /* Pixel-accurate upscaling for the scan image. */
+  .pixelated {
+    image-rendering: pixelated;
+  }
+}

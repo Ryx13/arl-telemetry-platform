@@ -1,0 +1,26 @@
+{
+  "asset_id": "hudf",
+  "width": 512,
+  "height": 512,
+  "source": "Hubble Ultra Deep Field, ESA/Hubble heic0406a (9 March 2004), https://esahubble.org/images/heic0406a/",
+  "credit": "NASA, ESA, and S. Beckwith (STScI) and the HUDF Team.",
+  "licence": "CC BY 4.0",
+  "modification": "Modified from the original: cropped to square, resized, converted to greyscale / split into channels, contrast-stretched, normalised, noise added.",
+  "bands": [
+    {
+      "name": "L",
+      "low_hz": 1000000000.0,
+      "high_hz": 2000000000.0
+    },
+    {
+      "name": "C",
+      "low_hz": 4000000000.0,
+      "high_hz": 8000000000.0
+    },
+    {
+      "name": "K",
+      "low_hz": 18000000000.0,
+      "high_hz": 26000000000.0
+    }
+  ]
+}

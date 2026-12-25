@@ -1,0 +1,34 @@
+{
+  "name": "arl-telemetry-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "IoT telemetry dashboard for the Astro-Research Laboratory",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "tools/*"
+  ],
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "dev": "node tools/sim-harness/scripts/dev-compose.mjs",
+    "dev:server": "npm run dev --workspace @arl/server",
+    "dev:web": "npm run dev --workspace @arl/web",
+    "build": "npm run build --workspace @arl/web",
+    "start": "npm run start --workspace @arl/server",
+    "test": "npm run test --workspace @arl/server",
+    "verify": "node tools/sim-harness/src/verify.mjs",
+    "typecheck": "tsc -p apps/server --noEmit && tsc -p apps/web --noEmit",
+    "lint": "npm run typecheck",
+    "broker": "npm run broker --workspace @arl/sim-harness",
+    "mock-api": "npm run mock-api --workspace @arl/sim-harness",
+    "sim:rta": "node tools/sim-harness/src/sim.mjs rta",
+    "sim:lwm": "node tools/sim-harness/src/sim.mjs lwm",
+    "sim:opg": "node tools/sim-harness/src/sim.mjs opg",
+    "command": "node tools/sim-harness/src/command.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}

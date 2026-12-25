@@ -1,0 +1,31 @@
+node_modules/
+dist/
+build/
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.local
+.DS_Store
+*.log
+coverage/
+captures/
+
+# Provided exam material (dumped from the handout archives, not our code).
+# Keep the small text specs, ignore the multi-hundred-megabyte simulator payload.
+resources/sim/arl-sim/bin/
+resources/sim/arl-sim/images/
+resources/sim/arl-sim/extracted/arl-rta/assets/rta/
+resources/**/*.pdf
+resources/**/*.txt
+resources/**/*.f32
+captures/
+screenshot_*.png
+
+# Extracted copies of the provided archives (kept on disk, not in the repo).
+resources/sim/arl-sim/extracted/
+resources/resources/
+
+# Local scratch (watcher pipes, captures)
+.tmp/

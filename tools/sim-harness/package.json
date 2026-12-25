@@ -1,0 +1,16 @@
+{
+  "name": "@arl/sim-harness",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "broker": "node src/broker.mjs",
+    "mock-api": "node src/mock-arl-api.mjs",
+    "spike": "node src/spike.mjs",
+    "command": "node src/command.mjs"
+  },
+  "dependencies": {
+    "aedes": "^0.51.2",
+    "express": "^4.21.2"
+  }
+}

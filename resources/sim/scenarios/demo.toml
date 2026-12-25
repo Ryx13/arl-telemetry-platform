@@ -1,0 +1,51 @@
+# Scenario used by the platform's own integration tests and demos.
+# Timings are deliberately short so a fault appears within the first minutes of
+# simulated time: run the services with ARL_SPEEDUP=20 to see it quickly.
+#
+#   node tools/sim-harness/src/spike.mjs --services rta,lwm,opg --seconds 90 \
+#        --speedup 20 --scenario resources/sim/scenarios/demo.toml
+
+# --- RTA: one dish overheats, another stops responding ---------------------
+[[event]]
+at = "+00:01:00"
+service = "rta"
+entity = "dish-042"
+fault = "overheat"
+duration = "00:12:00"
+params = { peak_k = 348.0 }
+
+[[event]]
+at = "+00:02:00"
+service = "rta"
+entity = "dish-077"
+fault = "comms_loss"
+duration = "00:06:00"
+
+# --- LWM: a site loses its link, another drains its battery ----------------
+[[event]]
+at = "+00:02:00"
+service = "lwm"
+entity = "lwm-2"
+fault = "comms_loss"
+duration = "00:08:00"
+
+[[event]]
+at = "+00:03:00"
+service = "lwm"
+entity = "lwm-4"
+fault = "soiling"
+params = { ratio = 0.88 }
+
+# --- OPG: battery drops, then a fuel leak ----------------------------------
+[[event]]
+at = "+00:02:00"
+service = "opg"
+entity = "batteries"
+fault = "set_state"
+params = { soc_pct = 24.0 }
+
+[[event]]
+at = "+00:04:00"
+service = "opg"
+entity = "diesel"
+fault = "fuel_leak"

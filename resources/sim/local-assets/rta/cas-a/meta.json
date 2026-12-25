@@ -1,0 +1,26 @@
+{
+  "asset_id": "cas-a",
+  "width": 512,
+  "height": 512,
+  "source": "Cassiopeia A, Chandra X-ray image, 2002 release 0237, https://chandra.harvard.edu/photo/2002/0237/",
+  "credit": "NASA/CXC/SAO.",
+  "licence": "No copyright asserted (NASA media guidelines)",
+  "modification": "Modified from the original: cropped to square, resized, converted to greyscale / split into channels, contrast-stretched, normalised, noise added.",
+  "bands": [
+    {
+      "name": "L",
+      "low_hz": 1000000000.0,
+      "high_hz": 2000000000.0
+    },
+    {
+      "name": "C",
+      "low_hz": 4000000000.0,
+      "high_hz": 8000000000.0
+    },
+    {
+      "name": "K",
+      "low_hz": 18000000000.0,
+      "high_hz": 26000000000.0
+    }
+  ]
+}
